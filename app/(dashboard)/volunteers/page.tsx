@@ -25,6 +25,7 @@ export default function VolunteersPage() {
     assignedEvents: [] as string[],
     assignedEntryPoints: [] as string[],
     assignedVenues: [] as number[],
+    autoAssignNewEvents: false,
   });
 
   // Fetch volunteers
@@ -120,6 +121,7 @@ export default function VolunteersPage() {
       assignedEvents: [],
       assignedEntryPoints: [],
       assignedVenues: [],
+      autoAssignNewEvents: false,
     });
   };
 
@@ -138,6 +140,7 @@ export default function VolunteersPage() {
       assignedEvents: assignedEventIds,
       assignedEntryPoints: assignedEpIds,
       assignedVenues: volunteer.assignedVenues || [],
+      autoAssignNewEvents: !!volunteer.autoAssignNewEvents,
     });
     setShowModal(true);
   };
@@ -542,6 +545,25 @@ export default function VolunteersPage() {
             // changing the volunteer's login.
             autoComplete="new-password"
           />
+
+          {/* Standing volunteer: joins every new event by itself */}
+          <label className="flex items-start gap-2 p-2.5 border rounded-lg cursor-pointer hover:bg-gray-50">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={formData.autoAssignNewEvents}
+              onChange={(e) =>
+                setFormData({ ...formData, autoAssignNewEvents: e.target.checked })
+              }
+            />
+            <span className="text-sm text-gray-700">
+              <span className="font-medium">Add to every new event automatically</span>
+              <span className="block text-xs text-gray-500">
+                Each new event (Day 2, Day 3, ...) is assigned to this volunteer at the same
+                kind of counter they work at now. No need to update them by hand.
+              </span>
+            </span>
+          </label>
 
           {/* Assign Events */}
           <div>
